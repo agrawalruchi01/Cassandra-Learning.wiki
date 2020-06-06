@@ -36,12 +36,18 @@ The design goal of Cassandra is to handle huge amounts of data across multiple m
 
 **Cluster** - Cluster is a collection of related nodes. For simplicity, its collection of machines having data stored on them.
 
-When I say collection of machines, its not necessary that they have to be in same physical location, it can be distributed across locations, to better understand. Lets first understand what is a Data Center
+When I say a collection of machines, it's not necessary that they have to be in the same physical location, it can be distributed across locations. To better understand, lets first understand what is a Data Center?
 
-**Data Center** - Datacenter is basically a physical location, a room/building where machines are kept.
-We might have multiple such locations one in India, US and Germany. These data centers have many machines. Lets say to create cassandra cluster, we picked up 3 nodes each from India, US and Germany data centers. Now these cluster is collection of 9 nodes(machines)from 3 different datacenters.
+**Data Center(DC)** - Datacenter is basically a physical location, a room/building where machines are kept.
+We might have multiple such locations lets say one in India, US and Germany. These data centers have many machines. Let's say to create cassandra cluster with 9 nodes, we picked up 3 nodes(machines) each from India, US and Germany data centers. Now this cluster is collection of 9 nodes(machines)from 3 different datacenters.
 
-Cluster can be interated as collection of nodes related to each other 
+Cluster can be reiterated as a collection of nodes related to each other that consist of one or more datacenters.
+
+https://24b4dt1v60e526bo2p349l4c-wpengine.netdna-ssl.com/wp-content/uploads/2020/03/pasted-image-0.png
+
+
+
+
 
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
 
