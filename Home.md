@@ -66,8 +66,8 @@ A cluster can be reiterated as a collection of nodes related to each other that 
 2. Local Strategy
 3. Network Topology Strategy
 
-* **Simple Strategy** - Data will be replicated in across nodes in same datacenter only
-* **Local Strategy** - Used for cassandra internal storage, we can never configure this strategy for external data
+* **Simple Strategy** - Data will be replicated across nodes in the same datacenter only
+* **Local Strategy** - Used for Cassandra internal storage, we can never configure this strategy for external data. It is not permissible to creating keyspace with LocalStrategy class if we will try to create such keyspace then it would give an error like “LocalStrategy is for Cassandra’s internal purpose only”.
 * **Network Topology Strategy** - Data will be replicated across nodes in different data centers.
 
 
