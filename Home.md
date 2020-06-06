@@ -61,10 +61,14 @@ A cluster can be reiterated as a collection of nodes related to each other that 
 
 **Need for Data Replication?** Let's say I have a File(file1.txt) and it's stored only in CassandraNode1 and for some reason, CassandraNode1 is down, we won't be able to get the data which is stored in file1. So to save us from data loss, Cassandra has Data Replication policy, using which data will be replicated on multiple Cassandra nodes, which means the same data will be saved at multiple nodes lets say we store file1 at CassandraNode1 and CassandraNode3. So if one of the nodes goes down, its replica(copy) can be used.
 
-Different Replica Strategy Supported By Cassandra
+**Different Replica Strategy Supported By Cassandra**
 1. Simple Strategy
 2. Local Strategy
 3. Network Topology Strategy
+
+* **Simple Strategy** - Data will be replicated in across nodes in same datacenter only
+* **Local Strategy** - Used for cassandra internal storage, we can never configure this strategy for external data
+* **Network Topology Strategy** - Data will be replicated across nodes in different data centers.
 
 
 
