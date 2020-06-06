@@ -98,7 +98,9 @@ Map<RowKey, SortedMap<ColumnKey, ColumnValue>>
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
 
 ***
-### Cassandra Installation Prerequisite 
+### Cassandra Installation 
+
+Prerequisite 
 
 **Install Java** 
 
@@ -176,7 +178,18 @@ Use HELP for help.
 cqlsh> 
 ```
 
+***
+### How data is stored in cassandra?
 
+All cassandra data is persisted inside data directory. Default location of data directory is $CASSANDRA_HOME/data/data. On a fresh setup, here’s what data directory looks like:
+```
+ls -l
+system 
+system_auth        
+system_distributed
+system_schema 
+system_traces  
+```
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
