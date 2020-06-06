@@ -163,7 +163,7 @@ cd /Users/<UserName>/cassandra/apache-cassandra-3.0.20
 ./bin/cassandra
 ```
 
-Inside bin directory there will be cqlsh (cassandra query language shell), we can run commands on this shell to create, edit, search database
+Inside bin directory there will be cqlsh (Cassandra query language shell), we can run commands on this shell to create, edit, search database
 ```
 :bin $ ls
 cassandra          cassandra.in.sh    cqlsh.bat          debug-cql.bat      source-conf.ps1    sstablescrub       sstableupgrade.bat sstableverify      stop-server.bat
@@ -179,9 +179,9 @@ cqlsh>
 ```
 
 ***
-### How data is stored in cassandra?
+### How data is stored in Cassandra?
 
-All cassandra data is persisted inside data directory[5]. Default location of data directory is $CASSANDRA_HOME/data/data. On a fresh setup, here’s what data directory looks like:
+All Cassandra data is persisted inside the data directory[5]. Default location of data directory is $CASSANDRA_HOME/data/data. On a fresh setup, here’s what data directory looks like:
 ```
 ls -l
 system 
@@ -192,12 +192,12 @@ system_traces
 ```
 Each directory in data represents a keyspace. These are internal keyspaces used by Cassandra.
 
-**Important : While using CQL, don't get confused with its similarity with SQL as its looks similar but internal data model and way data is stored is completely different. For making it easy for user, similar syntax is used for CQL**
+**Important: While using CQL, don't get confused with its similarity with SQL as it looks similar but the internal data model and way data is stored are completely different. For making it easy for the user, the similar syntax is used for CQL**
 
 ### Lets create a new keyspace 
 CREATE KEYSPACE keyspace1 WITH replication={'class':'SimpleStrategy','replication_factor':1};
 
-Since we have not yet created any table, so you will not see keyspace1 named directory yet in data dir, but you can check Cassandra's system_schema.keyspace table.(**Note: I said earlier that NoSQL databse has no schema, but here we are seeing system_schema, it's only for representational purpose internally there is no fixed schema, will explain in details later**)
+Since we have not yet created any table, so you will not see keyspace1 named directory yet in data dir, but you can check Cassandra's system_schema.keyspace table. (**Note: I said earlier that NoSQL database has no schema in general, but Cassandra do have flexible schema support but not fixed schema like SQL, it even supports ACID property**)
 
 ```
 select * from system_schema.keyspaces where keyspace_name = 'keyspace1';
@@ -208,8 +208,24 @@ select * from system_schema.keyspaces where keyspace_name = 'keyspace1';
 
 (1 rows)
 ```
+**(will explain durable_writes meaning in a while)**
+***
 
+### Concepts
+**Mem tables** When performing write operations, Cassandra stores values inside in-memory data structures called Memtables. These Memtables are flushed to disk whenever one of the configurable thresholds is exceeded.
+ 
+**SSTable (Sorted String Table)** When memtables are flushed, data is written to persistent table structure called an SSTable.
 
+**Commit Log** Its an append only log on disk, Cassandra writes are first written to a commit log (for durability), and then to an in-memory table structure called a memtable. 
+
+![](https://teddyma.gitbooks.io/learncassandra/content/assets/flush_memtable.png)
+
+Cassandra is optimized for write throughput. Cassandra writes are first written to a commit log (for durability), and then to an in-memory table structure called a memtable. A write is successful once it is written to the commit log and memory, so there is very minimal disk I/O at the time of write. Writes are batched in memory and periodically written to disk to a persistent table structure called an SSTable (sorted string table). Memtables and SSTables are maintained per column family. Memtables are organized in sorted order by row key and flushed to SSTables sequentially (no random seeking as in relational databases). Data in the commit log is purged after its corresponding data in the memtable is flushed to the SSTable. The commit log is for recovering the data in memtable in the event of a hardware failure.
+
+SSTables are immutable, not written to again after the memtable is flushed. Consequently, a partition is typically stored across multiple SSTable files So, if a row is not in memtable, a read of the row needs look-up in all the SSTable files. This is why read in Cassandra is much slower than write.
+
+**durable_writes** - If durable_writes property is set to true, then only data will be written to commit log
+otherwise it is set to false, data will not be written to commit log, it will be written only to mem table. By default, the property is set to true for keyspace.
 
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
