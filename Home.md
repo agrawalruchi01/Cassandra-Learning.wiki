@@ -29,8 +29,14 @@ Employee table can have only four fields as defined in above schema. Popular exa
 ## Cassandra
 Cassandra is a NoSQL database used for distributed systems. It's maintained by Apache Software Foundation, hence referred to as Apache Cassandra. It was developed at Facebook for inbox search and later incubated by Apache.
 
+The design goal of Cassandra is to handle huge amounts of data across multiple machines without any single point of failure. Data is distributed across various machines.
 
+### Terminology Used
+**Node** - Its the place where data is stored. For simplicity, node is a fully functional machine which is having data stored on it and is connected to other machines in the system.
 
+**Cluster** - Cluster is a collection of related nodes. For simplicity, its collection of machines having data stored on them.
+
+**CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
 
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
