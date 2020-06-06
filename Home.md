@@ -93,9 +93,89 @@ For each column family, don’t think of a relational table. Instead, think of a
 
 Map<RowKey, SortedMap<ColumnKey, ColumnValue>>
 
-
+![](https://teddyma.gitbooks.io/learncassandra/content/assets/sortedmap.jpg)
 
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
+
+***
+### Cassandra Installation Prerequisite 
+
+**Install Java** 
+
+Check existence of java by using below command
+```
+java -version
+
+openjdk version "1.8.0_252"
+OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_252-b09)
+OpenJDK 64-Bit Server VM (AdoptOpenJDK)(build 25.252-b09, mixed mode)
+
+```
+**Install Java** https://www.oracle.com/java/technologies/javase/javase7-archive-downloads.html``
+Note: Cassandra is not supported on all the versions of java, in case of issues check for compatible java version
+(a simple google search will help)
+
+Set JAVA_HOME
+
+**On MAC**
+```
+ export JAVA_HOME=/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/Home/
+ echo $JAVA_HOME
+ export PATH=$PATH:$JAVA_HOME/bin
+```
+
+**On Linux**
+```
+export JAVA_HOME = /usr/local/jdk1.7.0_71
+export PATH = $PATH:$JAVA_HOME/bin
+```
+
+**On Windows(temporarily for a command prompt)**
+```
+set JAVA_HOME="C:\Program Files\Java\jdk1.7.0_71"
+set PATH=%PATH%:%JAVA_HOME%/bin
+echo %PATH%
+```
+**Permanent Path set Refer below**
+Setting JAVA_HOME path in windows - https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html
+
+### Download Cassandra
+https://cassandra.apache.org/download/
+
+Unzip Cassandra using 
+tar zxvf apache-cassandra-3.0.20-bin.tar.gz.
+
+Create a new directory named cassandra and move the contents of the downloaded file to it as shown below.
+```
+$ mkdir Cassandra
+$ mv apache-cassandra-3.0.20/* cassandra.
+```
+
+**Inside Cassandra there will be bin folder**
+```
+/Users/<UserName>/cassandra/apache-cassandra-3.0.20
+cd /Users/<UserName>/cassandra/apache-cassandra-3.0.20
+```
+**Start Cassandra Server**
+```
+./bin/cassandra
+```
+
+Inside bin directory there will be cqlsh (cassandra query language shell), we can run commands on this shell to create, edit, search database
+```
+:bin $ ls
+cassandra          cassandra.in.sh    cqlsh.bat          debug-cql.bat      source-conf.ps1    sstablescrub       sstableupgrade.bat sstableverify      stop-server.bat
+cassandra.bat      cassandra.ps1      cqlsh.py           nodetool           sstableloader      sstablescrub.bat   sstableutil        sstableverify.bat  stop-server.ps1
+cassandra.in.bat   cqlsh              debug-cql          nodetool.bat       sstableloader.bat  sstableupgrade     sstableutil.bat    stop-server
+:bin $ pwd
+/Users/<UserName>/cassandra/apache-cassandra-3.0.20/bin
+:bin$ ./cqlsh
+Connected to Test Cluster at 127.0.0.1:9042.
+[cqlsh 5.0.1 | Cassandra 3.0.20 | CQL spec 3.4.0 | Native protocol v4]
+Use HELP for help.
+cqlsh> 
+```
+
 
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
