@@ -27,6 +27,10 @@ Employee table can have only four fields as defined in above schema. Popular exa
 **Note:** It's not that SQL can't be used for a distributed system, it can be made to run for the distributed system but the eventual consistency and partition tolerance, availability has to be maintained by database administrator, but NoSQL databases are designed for distributed system, they have these inbuilt capabilities for handling above properties.
 
 ## Cassandra
+
+
+### Introduction
+
 Cassandra is a NoSQL database used for distributed systems. It's maintained by Apache Software Foundation, hence referred to as Apache Cassandra. It was developed at Facebook for inbox search and later incubated by Apache.
 
 The design goal of Cassandra is to handle huge amounts of data across multiple machines without any single point of failure. Data is distributed across various machines.
@@ -41,9 +45,26 @@ When I say a collection of machines, it's not necessary that they have to be in 
 **Data Center(DC)** - Datacenter is basically a physical location, a room/building where machines are kept.
 We might have multiple such locations lets say one in India, US and Germany. These data centers have many machines. Let's say to create cassandra cluster with 9 nodes, we picked up 3 nodes(machines) each from India, US and Germany data centers. Now this cluster is collection of 9 nodes(machines)from 3 different datacenters.
 
-Cluster can be reiterated as a collection of nodes related to each other that consist of one or more datacenters.
+**Note: Data Center is physical location that may not hold true in all cases, but for simplicity/understanding it we can consider it, as while working what we will see is just ip address.**
 
-https://24b4dt1v60e526bo2p349l4c-wpengine.netdna-ssl.com/wp-content/uploads/2020/03/pasted-image-0.png
+A cluster can be reiterated as a collection of nodes related to each other that consist of one or more data centers. Refer below image for cluster of 5 Nodes.
+
+![](https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuUBAoqz9LL1oJYmkJinBAKhq0t8D5JGyyr8o4pML51AB5HmLb7CoqpDAqejIK_EmAJTIq0WDXgXrWggjJCt9oI_7fjWOeTYPe68J1GttrABSnBnAY0uNg8wadD9KREfDKHpkYk9mHmKRNJi59oudCEtCvGocNRXSmBGhbokOTkG20eVKl1HWs000)
+
+**Rack**- Logical distribution of nodes within a single data center.
+
+![](https://www.plantuml.com/plantuml/svg/VP7B2i9034Nt-OfGDtNXeWzTYVGjRbmeVa2qGorEfz87KiH_TvmMPAGrcvl0oRs1U7L3LTCM7EvqkL76q3Z8nZBm2Q9CvHXINPD8AzhBqK9p9zASvWPIZJxEU9vTcwnYJ8pXImsFDVob9zeJYJQQfsE_7mpx7UEyV8p1pXSETVWdpPb8Msa79_yETYSiN3Ith2f8TBr9D9YSUSka1u2FwyK6OmYKXX0gZI1Ica2iD814gG-VyfX8vPFU)
+
+***
+
+### Data Replication in Cassandra
+
+**Need for Data Replication?** Let's say I have a File(file1.txt) and it's stored only in CassandraNode1 and for some reason, CassandraNode1 is down, we won't be able to get the data which is stored in file1. So to save us from data loss, Cassandra has Data Replication policy, using which data will be replicated on multiple Cassandra nodes, which means the same data will be saved at multiple nodes lets say we store file1 at CassandraNode1 and CassandraNode3. So if one of the nodes goes down, its replica(copy) can be used.
+
+Different Replica Strategy Supported By Cassandra
+1. Simple Strategy
+2. Local Strategy
+3. Network Topology Strategy
 
 
 
