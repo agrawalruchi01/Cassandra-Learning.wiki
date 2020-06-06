@@ -68,7 +68,10 @@ A cluster can be reiterated as a collection of nodes related to each other that 
 
 * **Simple Strategy** - Data will be replicated across nodes in the same datacenter only
 * **Local Strategy** - Used for Cassandra internal storage, we can never configure this strategy for external data. It is not permissible to creating keyspace with LocalStrategy class if we will try to create such keyspace then it would give an error like “LocalStrategy is for Cassandra’s internal purpose only”.
-* **Network Topology Strategy** - Data will be replicated across nodes in different data centers.
+* **Network Topology Strategy** - Data will be replicated across nodes in different data centers.Highly recommended for most deployments.
+
+**Replication factor ** - Number of replicas across the cluster is referred to as the replication factor.
+A replication factor of 1 means that there is only one copy of data. A replication factor of 2 means two copies of data, where each copy is on a different node. All replicas are equally important; there is no primary or master replica. As a general rule, the replication factor should not exceed the number of nodes in the cluster. However, you can increase the replication factor and then add the desired number of nodes later. When replication factor exceeds the number of nodes, writes are rejected, but reads are served as long as the desired consistency level can be met[3].
 
 
 
@@ -79,3 +82,4 @@ A cluster can be reiterated as a collection of nodes related to each other that 
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
+3. https://teddyma.gitbooks.io/learncassandra/content/replication/replication_strategies.html
