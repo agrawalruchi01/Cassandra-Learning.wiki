@@ -8,7 +8,7 @@ With advancements in technology, the amount of data that is needed to be stored 
 decades and developers are trying to innovate new ideas to make the database more efficient. Broadly, there are two types of databases: SQL database and NoSQL database.
 
 **What is the difference between SQL and NoSQL?** 
-**SQL**(Structured Query Language)is the standard language used with table-based databases. Typically, they are called SQL databases. These databases are also referred as **relational databases** as they store data items with pre-defined relationships between them. With SQL Programming, we can easily insert, update, search, and delete data in these databases. We need to have a predefined schema for SQL databases. Database schema are skeleton structure that are logical representation of database.
+**SQL**(Structured Query Language) is the standard language used with table-based databases. Typically, they are called SQL databases. These databases are also referred as **relational databases** as they store data items with pre-defined relationships between them. With SQL Programming, we can easily insert, update, search, and delete data in these databases. We need to have a predefined schema for SQL databases. Database schema are skeleton structure that are logical representation of database.
 ***
 *For example: employee_table(employee_id int, employee_name string, salary int, address string)*
 ***
