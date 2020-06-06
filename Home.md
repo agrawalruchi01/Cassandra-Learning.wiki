@@ -24,10 +24,12 @@ Employee table can have only four fields as defined in above schema. Popular exa
 | Vertically scalable - means increase the database capacity and power by adding more resources like CPU, RAM to the existing machine | Horizontal Scaling - means increase database capacity and power by adding more machines to the existing pool of hardware|
 | Follow **ACID Properties**[2]: * **Atomicity** - All changes are performed as single operation, either all are applied or none are applied, **Consistency** - Data is in a consistent state when transaction start and end, **Isolation** -The intermediate state of a transaction is invisible to other transactions, transactions that run concurrently appear to be serialized,  **Durability** - After a transaction successfully completes, changes to data persist and are not undone, even in the event of a system failure. | Follows **CAP theorem**:  **Consistency** - All the machines in the database network should have the same data, **Availability**- Data is available 100% of the time, **Partition Tolerance** - the system does not fail, regardless of if messages are dropped or delayed between nodes in a system, CAP theorem says that a distributed database system can only guarantee two out of these three characteristics.
 
-**Note:** It's not that SQL can't be used for a distributed system, it can be made to run for the distributed system but the eventual consistency and partition tolerance, availability has to be maintained by database administrator, but NoSQL databases are designed for distributed system, they have these inbuilt capabilities for handle above properties.
+**Note:** It's not that SQL can't be used for a distributed system, it can be made to run for the distributed system but the eventual consistency and partition tolerance, availability has to be maintained by database administrator, but NoSQL databases are designed for distributed system, they have these inbuilt capabilities for handling above properties.
 
 ## Cassandra
-Cassandra is a NoSQL database used for distributed systems.
+Cassandra is a NoSQL database used for distributed systems. It's maintained by Apache Software Foundation, hence referred to as Apache Cassandra. It was developed at Facebook for inbox search and later incubated by Apache.
+
+
 
 
 References
