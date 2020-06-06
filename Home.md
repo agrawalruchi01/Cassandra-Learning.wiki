@@ -181,7 +181,7 @@ cqlsh>
 ***
 ### How data is stored in cassandra?
 
-All cassandra data is persisted inside data directory. Default location of data directory is $CASSANDRA_HOME/data/data. On a fresh setup, here’s what data directory looks like:
+All cassandra data is persisted inside data directory[5]. Default location of data directory is $CASSANDRA_HOME/data/data. On a fresh setup, here’s what data directory looks like:
 ```
 ls -l
 system 
@@ -197,8 +197,23 @@ Each directory in data represents a keyspace. These are internal keyspaces used 
 ### Lets create a new keyspace 
 CREATE KEYSPACE keyspace1 WITH replication={'class':'SimpleStrategy','replication_factor':1};
 
+Since we have not yet created any table, so you will not see keyspace1 named directory yet in data dir, but you can check Cassandra's system_schema.keyspace table.(**Note: I said earlier that NoSQL databse has no schema, but here we are seeing system_schema, it's only for representational purpose internally there is no fixed schema, will explain in details later**)
+
+```
+select * from system_schema.keyspaces where keyspace_name = 'keyspace1';
+
+ keyspace_name | durable_writes | replication
+---------------+----------------+-------------------------------------------------------------------------------------
+     keyspace1 |           True | {'class': 'org.apache.cassandra.locator.SimpleStrategy', 'replication_factor': '1'}
+
+(1 rows)
+```
+
+
+
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
 3. https://teddyma.gitbooks.io/learncassandra/content/replication/replication_strategies.html
 4. https://teddyma.gitbooks.io/learncassandra/content/model/internal_data_structure.html
+5. https://saumitra.me/blog/how-cassandra-stores-data-on-filesystem/
