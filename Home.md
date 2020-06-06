@@ -89,6 +89,7 @@ A replication factor of 1 means that there is only one copy of data. A replicati
 
 ![](https://www.plantuml.com/plantuml/svg/hPB12i8m38RlUugyW8VDdMKWUF4eUAzRd8Mq6JL5nzYxkofgPTrDA1I-B-GF8TLLb1DlA2Cy2mY3q-r5eD4EQz5iC-4ku1EBi8bu-9Lj2M5B_YheO8ZO7lj3fseSCe2eaicRdJAQ-Xo2WjWwlkKpM3FDuREFdJBIugZ8uqjzAc6rcTinaLOig6cw8ZNTEi7ARuznQG75Um6_6MKguvvW_R_d7BFfLMYRS0qF)
 
+For each column family, don’t think of a relational table. Instead, think of a nested sorted map data structure. A nested sorted map is a more accurate analogy than a relational table, and will help you make the right decisions about your Cassandra data model[4].
 
 
 
@@ -98,3 +99,4 @@ References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
 3. https://teddyma.gitbooks.io/learncassandra/content/replication/replication_strategies.html
+4. https://teddyma.gitbooks.io/learncassandra/content/model/internal_data_structure.html
