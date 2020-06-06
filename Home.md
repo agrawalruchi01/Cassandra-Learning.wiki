@@ -190,6 +190,13 @@ system_distributed
 system_schema 
 system_traces  
 ```
+Each directory in data represents a keyspace. These are internal keyspaces used by Cassandra.
+
+**Important : While using CQL, don't get confused with its similarity with SQL as its looks similar but internal data model and way data is stored is completely different. For making it easy for user, similar syntax is used for CQL**
+
+### Lets create a new keyspace 
+CREATE KEYSPACE keyspace1 WITH replication={'class':'SimpleStrategy','replication_factor':1};
+
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
