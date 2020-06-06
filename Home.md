@@ -91,6 +91,8 @@ A replication factor of 1 means that there is only one copy of data. A replicati
 
 For each column family, don’t think of a relational table. Instead, think of a nested sorted map data structure. A nested sorted map is a more accurate analogy than a relational table, and will help you make the right decisions about your Cassandra data model[4].
 
+Map<RowKey, SortedMap<ColumnKey, ColumnValue>>
+
 
 
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
