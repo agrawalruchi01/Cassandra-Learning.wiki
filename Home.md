@@ -85,8 +85,9 @@ A replication factor of 1 means that there is only one copy of data. A replicati
 
 **Row**- Row is collection of columns
 
+**Column** - Column is Key Value Pair
 
-
+![](https://www.plantuml.com/plantuml/svg/hPB12i8m38RlUugyW8VDdMKWUF4eUAzRd8Mq6JL5nzYxkofgPTrDA1I-B-GF8TLLb1DlA2Cy2mY3q-r5eD4EQz5iC-4ku1EBi8bu-9Lj2M5B_YheO8ZO7lj3fseSCe2eaicRdJAQ-Xo2WjWwlkKpM3FDuREFdJBIugZ8uqjzAc6rcTinaLOig6cw8ZNTEi7ARuznQG75Um6_6MKguvvW_R_d7BFfLMYRS0qF)
 
 
 
