@@ -96,9 +96,9 @@ Map<RowKey, SortedMap<ColumnKey, ColumnValue>>
 
 ![](https://teddyma.gitbooks.io/learncassandra/content/assets/sortedmap.jpg)
 
-**What is data modeling?** Data modeling is the process of identifying entities and their relationships. In relational databases, the relationship between tables is determined using foreign keys but in Cassandra, there is no way to create a relationship between two tables(column family). Hence all the data which is required by a particular query is kept in a single table. Hence we can say that Cassandra data model is **query-driven**,
-
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
+
+**What is data modeling?** Data modeling is the process of identifying entities and their relationships. In relational databases, the relationship between tables is determined using foreign keys but in Cassandra, there is no way to create a relationship between two tables(column family). Hence all the data which is required by a particular query is kept in a single table. Hence we can say that the Cassandra data model is **query-driven**,
 
 ***
 ### Cassandra Installation 
@@ -212,6 +212,23 @@ select * from system_schema.keyspaces where keyspace_name = 'keyspace1';
 (1 rows)
 ```
 **(will explain durable_writes meaning in a while)**
+
+**Lets Create Column Family ( table ) in cassandra**
+
+Use the existing created keyspace "keyspace1" for creating table(column family)
+```
+use keyspace1;
+
+CREATE TABLE user_tracking (
+      user_id text,
+      action_category text,
+      action_id text,
+      action_detail text,
+ 
+      PRIMARY KEY(user_id)
+);
+
+```
 ***
 
 ### Concepts
@@ -229,6 +246,29 @@ SSTables are immutable, not written to again after the memtable is flushed. Cons
 
 **durable_writes** - If durable_writes property is set to true, then only data will be written to commit log
 otherwise it is set to false, data will not be written to commit log, it will be written only to mem table. By default, the property is set to true for keyspace.
+
+### Partitions, Partition Key and Clustering key
+Cassandra is a distributed database that stores data across a cluster of nodes. Data which we store in cassandra is partitioned across various nodes in cluster. For determining how data will be partitioned/distributed across nodes, cassandra uses hashing for data distribution.Hashing is a technique used to map data with which given a key, a hash function generates a hash value (or simply a hash) that is stored in a hash table.
+
+**Let's consider example for better understanding**
+
+Four Nodes: Node1, Node2 , Node3, Node4
+
+Consider our hash value range from 1 - 26 and Key with hash value 1 - 7 will be stored in Node1, hash value 8 - 15 in Node2, 16 -22 in Node3 , 23- 26 in Node4.
+
+Consider below key data for magazine
+* Magazine1 -> hash_function(Magazine1) = 2 
+* Magazine2 -> hash_function(Magazine2) = 17
+* Magazine3 -> hash_function(Magazine3) = 6
+* Magazine4 -> hash_function(Magazine4) = 26 
+* Magaxine5 -> hash_function(Magazine5) = 8
+
+Data for Magazine1 and Magazine 3 will be stored in Node1, Magazine2 in Node3, Magazine 4 in Node4..
+
+**Partition Key** - Key which is used in Cassandra for calculation hash to determine on which node data should be stored is called partition key
+
+
+
 
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
