@@ -229,6 +229,11 @@ CREATE TABLE user_tracking (
 );
 
 ```
+After creating a table in keyspace1, we will an entry in the data directory with the name "keyspace1".
+```
+ls
+keyspace1          system             system_auth        system_distributed system_schema      system_traces
+```
 ***
 
 ### Concepts
