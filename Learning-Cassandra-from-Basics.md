@@ -270,11 +270,44 @@ Consider below key data for magazine
 
 Data for Magazine1 and Magazine 3 will be stored in Node1, Magazine2 in Node3, Magazine 4 in Node4..
 
-**Partition Key** - Key which is used in Cassandra for calculation hash to determine on which node data should be stored is called partition key
+**Partition Key** - Key which is used in Cassandra for calculating hash to determine on which node data should be stored is called partition key.
 
+In Cassandra a table(column family) is distributed across multiple nodes based on partition key, how to create partition key for table
 
+For below table, the primary key "id" of the table will be used as partition key
+```
+CREATE TABLE t (
+   id int,
+   k int,
+   v text,
+   PRIMARY KEY (id) //=> partition key
+);
+```
+Consider a variation of above table that has two fields constituting the primary key to make a composite or compound primary key.
+```
+CREATE TABLE t (
+   id int,
+   c text,
+   k int,
+   v text,
+   PRIMARY KEY (id,c) => only id will be used as partition key
+);
+```
 
+**Only the first field of primary key that is "id" will be used as partition key.**
 
+**The partition key could be generated from multiple fields if they are grouped as the first component of a primary key.** As another variation of the table, consider a table with the first component of the primary key made of two fields grouped using parentheses.
+```
+CREATE TABLE t (
+   id1 int,
+   id2 int,
+   c1 text,
+   c2 text
+   k int,
+   v text,
+   PRIMARY KEY ((id1,id2),c1,c2) // => both id1 and id2 will be used as partition key
+);
+```
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
