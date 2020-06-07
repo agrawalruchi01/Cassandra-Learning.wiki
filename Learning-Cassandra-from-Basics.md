@@ -325,9 +325,26 @@ All attributes of PRIMARY KEY other than the first field of PRIMARY KEY constitu
 * In Example 3, PRIMARY KEY ((id1,id2),c1,c2)  => c1, c2 is the clustering key
 
 
+### Comparing with Relational Data Model
+
+Relational databases store data in tables that have relations with other tables using foreign keys. A relational database’s approach to data modeling is table-centric. Queries must use table joins to get data from multiple tables that have a relation between them. Cassandra does not have the concept of foreign keys. Cassandra’s data model is based around designing efficient queries; queries that don’t involve multiple tables. Relational databases normalize data to avoid duplication. Apache Cassandra in contrast de-normalizes data by duplicating data in multiple tables for a query-centric data model. If a Cassandra data model cannot fully integrate the complexity of relationships between the different entities for a particular query, client-side joins in application code may be used[6].
+
+### Examples of Data Modeling
+As an example, a magazine data set consists of data for magazines with attributes such as magazine id, magazine name, publication frequency, publication date, and publisher. A basic query (Q1) for magazine data is to list all the magazine names including their publication frequency. As not all data attributes are needed for Q1 the data model would only consist of id ( for partition key), magazine name, and publication frequency as shown in Figure.
+
+![](https://cassandra.apache.org/doc/latest/_images/Figure_1_data_model.jpg)
+
+Another query (Q2) is to list all the magazine names by publisher. For Q2 the data model would consist of an additional attribute publisher for the partition key. The id would become the clustering key for sorting within a partition. The data model for Q2 is illustrated in the Figure below.
+
+![](https://cassandra.apache.org/doc/latest/_images/Figure_2_data_model.jpg)
+
+**Data Model Analysis**
+The two measures of partition size are the number of values in a partition and partition size on disk. Though requirements for these measures may vary based on the application a general guideline is to keep number of values per partition to below 100,000 and disk space per partition to below 100MB.
+
 References
 1. https://www.educative.io/edpresso/a-comparison-sql-or-nosql-databases?affiliate_id=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=platform2&utm_content=ad-1-dynamic&gclid=Cj0KCQjw_ez2BRCyARIsAJfg-ksatUg3jAuI086RAvYa4mXOHzo4Ad8kxol85o4uBdKW9lh5Dnvt7N8aAhxBEALw_wcB
 2. https://www.ibm.com/support/knowledgecenter/SSGMCP_5.4.0/product-overview/acid.html
 3. https://teddyma.gitbooks.io/learncassandra/content/replication/replication_strategies.html
 4. https://teddyma.gitbooks.io/learncassandra/content/model/internal_data_structure.html
 5. https://saumitra.me/blog/how-cassandra-stores-data-on-filesystem/
+6. https://cassandra.apache.org/doc/latest/data_modeling/intro.html#comparing-with-relational-data-model
