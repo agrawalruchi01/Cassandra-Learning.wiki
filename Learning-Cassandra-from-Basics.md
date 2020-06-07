@@ -96,7 +96,7 @@ Map<RowKey, SortedMap<ColumnKey, ColumnValue>>
 
 ![](https://teddyma.gitbooks.io/learncassandra/content/assets/sortedmap.jpg)
 
-**what is data modeling?** Data modeling is the process of identifying entities and their relationships. In relational databases, the relationship is determined using foreign keys but in Cassandra there is no way to create a relationship between two tables(column family). Hence all the data which is required by a particular query is kept in single table.
+**What is data modeling?** Data modeling is the process of identifying entities and their relationships. In relational databases, the relationship between tables is determined using foreign keys but in Cassandra, there is no way to create a relationship between two tables(column family). Hence all the data which is required by a particular query is kept in a single table. Hence we can say that Cassandra data model is **query-driven**,
 
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
 
