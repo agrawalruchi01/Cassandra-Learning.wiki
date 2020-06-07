@@ -274,6 +274,7 @@ Data for Magazine1 and Magazine 3 will be stored in Node1, Magazine2 in Node3, M
 
 In Cassandra a table(column family) is distributed across multiple nodes based on partition key, how to create partition key for table
 
+**Example1**
 For below table, the primary key "id" of the table will be used as partition key
 ```
 CREATE TABLE t (
@@ -283,6 +284,7 @@ CREATE TABLE t (
    PRIMARY KEY (id) //=> partition key
 );
 ```
+**Example2**
 Consider a variation of above table that has two fields constituting the primary key to make a composite or compound primary key.
 ```
 CREATE TABLE t (
@@ -295,6 +297,8 @@ CREATE TABLE t (
 ```
 
 **Only the first field of primary key that is "id" will be used as partition key.**
+
+**Example3**
 
 **The partition key could be generated from multiple fields if they are grouped as the first component of a primary key.** As another variation of the table, consider a table with the first component of the primary key made of two fields grouped using parentheses.
 ```
