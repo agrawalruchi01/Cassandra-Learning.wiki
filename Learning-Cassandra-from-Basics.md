@@ -79,6 +79,7 @@ A replication factor of 1 means that there is only one copy of data. A replicati
 
 ### Cassandra Data Model and CQL
 
+#### Terms
 **KeySpace** - Keyspace is the entity/namespace that is used to store the data, it is analogous to the database in SQL(relation database).
 
 **Column Family** - Column Family is the collection of rows
@@ -94,6 +95,8 @@ For each column family, don’t think of a relational table. Instead, think of a
 Map<RowKey, SortedMap<ColumnKey, ColumnValue>>
 
 ![](https://teddyma.gitbooks.io/learncassandra/content/assets/sortedmap.jpg)
+
+**what is data modeling?** Data modeling is the process of identifying entities and their relationships. In relational databases, the relationship is determined using foreign keys but in Cassandra there is no way to create a relationship between two tables(column family). Hence all the data which is required by a particular query is kept in single table.
 
 **CQL** - Cassandra query language, like SQL, CQL is the query language to query the data in cassandra database. (we will discuss it in detail later)
 
