@@ -49,4 +49,21 @@ npm start
 and then navigate to http://localhost:3000/ in your browser.
 ```
 
+hello-world directory will have below content
+```
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+d-----        6/13/2020  12:12 AM                node_modules
+d-----        6/13/2020  12:11 AM                public
+d-----        6/13/2020  12:11 AM                src
+-a----       10/26/1985   1:45 PM            310 .gitignore
+-a----        6/13/2020  12:11 AM         581414 package-lock.json
+-a----        6/13/2020  12:11 AM            747 package.json
+-a----       10/26/1985   1:45 PM           2891 README.md
+```
+
+### Writing first Hello world program
+
+cd src directory above
+
 
