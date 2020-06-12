@@ -62,8 +62,25 @@ d-----        6/13/2020  12:11 AM                src
 -a----       10/26/1985   1:45 PM           2891 README.md
 ```
 
+cd src directory above, contents will look like below
+```
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+-a----       10/26/1985   1:45 PM            564 App.css
+-a----       10/26/1985   1:45 PM            555 App.js
+-a----       10/26/1985   1:45 PM            280 App.test.js
+-a----       10/26/1985   1:45 PM            366 index.css
+-a----       10/26/1985   1:45 PM            503 index.js
+-a----       10/26/1985   1:45 PM           2671 logo.svg
+-a----       10/26/1985   1:45 PM           5086 serviceWorker.js
+-a----       10/26/1985   1:45 PM            255 setupTests.js
+```
+
 ### Writing first Hello world program
+index.js is the main file. we will edit this file to write hello world program
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
 
-cd src directory above
-
-
+ReactDOM.render(<h1>Hello World</h1>, document.getElementById('root'));  
+```
