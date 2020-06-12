@@ -77,10 +77,11 @@ Mode                LastWriteTime         Length Name
 ```
 
 ### Writing first Hello world program
-index.js is the main file. we will edit this file to write hello world program
+index.js is the main file. we will edit this file to write hello world program as below
 ```
 import React from 'react';
 import ReactDOM from 'react-dom';
 
 ReactDOM.render(<h1>Hello World</h1>, document.getElementById('root'));  
 ```
+again so npm start and got to http://localhost:3000/ in browser
