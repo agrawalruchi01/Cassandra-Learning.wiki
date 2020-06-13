@@ -84,4 +84,9 @@ import ReactDOM from 'react-dom';
 
 ReactDOM.render(<h1>Hello World</h1>, document.getElementById('root'));  
 ```
-again so npm start and got to http://localhost:3000/ in browser
+again run "npm start" and got to http://localhost:3000/ in browser
+
+### JSX Element and their surrounding
+Basic JSX element looks like below<br/>
+<h1> Hello world <h1>
+
