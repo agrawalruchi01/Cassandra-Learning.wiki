@@ -86,7 +86,57 @@ ReactDOM.render(<h1>Hello World</h1>, document.getElementById('root'));
 ```
 again run "npm start" and got to http://localhost:3000/ in browser
 
+**What is ReactDOM?** ReactDOM is a javascript library. This library contains several react specific methods,
+all of which deals with the DOM in some way or another.
+
+ReactDOM.render() is the most common way to render JSX.It takes a JSX expression, and creates corresponding tree of DOM nodes and adds that tree to the DOM. This is the way to make JSX expression appear onscreen. Second Argument act as a container to render first argument.
+
+Lets say index.html is suppose to be shown on screen
+```
+app.js
+ReactDOM.render(<h1></h1>, document.getElementById('top_container'));
+
+index.html
+<html>
+<body><span id = "top_container"</body>
+</html>
+```
+
 ### JSX Element and their surrounding
 Basic JSX element looks like below<br/>
-<h1> Hello world <h1>
+`<h1> Hello world <h1>`. This JSX element looks exactly like HTML. The only noticeable difference is that you would find it in a javascript file, instead of in an HTML file.
+
+JSX Elements are treated as Javascript expressions. They can go anywhere that Javascript expression can go. That means that a JSX element can be saved in a variable, passed to a function, stored in an object or array.
+```
+const NavBar = <nav> I am a nav bar </nav>
+
+const MyTeam = {
+   center: <li> Benzo </li>
+   powerForward: <li> Rash Lao </li>
+   smallForward: <li> Tauyshaon </li>
+};
+```
+
+### Common mistakes
+**Nested JSX** - Nested JSX element takes more than one line of must be wrapped inside **()**.
+
+```
+ const myDiv = (<div>
+                <h1> Hello </h1>
+                </div>
+                )
+```
+**Note**: If there are multiple JSX element, it must be enclosed  inside a exactly one outermost element
+
+
+
+
+
+
+
+
+
+
+
+
 
