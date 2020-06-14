@@ -388,7 +388,7 @@ class App extends React.Component {
 
 **Accessing component state ** Use `this.state.name-of-property`.
 
-**Update State from another function**><br/>
+**Update State from another function** <br/>
 Use this.setState({mood : 'light'});
 we have to do binding with this for changing state in another function. See example below
 ```
