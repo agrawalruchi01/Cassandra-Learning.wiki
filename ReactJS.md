@@ -268,6 +268,7 @@ class App extends React.Component {
     </div>
   );
 }
+ReactDOM.render(<App/>, document.getElementByID('app'));
 ```
 
 **Greetings.js**
@@ -282,6 +283,48 @@ export class Greetings extends React.Component {
   );
 }
 ```
+
+**Passing Event Handler as Props**<br/>
+Lets consider two classes: App.js and Button.js. App.js will display the button by using Button.js class.
+When user will click on button, **handleClick** event will be called. This event is handled inside App.js not button.js. In below example, let's see how to pass **handleClick** event handler from App to Button and then how to get the callback in App.js on button click.
+
+**App.js**
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+import {Button} from './Button.js';
+
+class App extends React.Component {
+  handleClick() {
+    let speech = "";
+    speech = "I am button";
+    alert(speech);
+  }
+
+  return (
+    <div> 
+    <Button onClick="this.handleClick"/> </h1>
+    </div>
+  );
+}
+ReactDOM.render(<App/>, document.getElementByID('app'));
+```
+Button.js
+```
+import React from 'react'
+
+export class Button extends React.Component{
+ render() {
+    return (
+     <button onClick={this.props.onClick}>
+       Click me!
+    </button>
+    );
+ }
+}
+```
+
+
 
 
 
