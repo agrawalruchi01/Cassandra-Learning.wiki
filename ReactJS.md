@@ -128,7 +128,28 @@ const MyTeam = {
 ```
 **Note**: If there are multiple JSX element, it must be enclosed  inside a exactly one outermost element
 
+### Advanced JSX
 
+**class v/s className**<br/>
+In HTML, it's common to use the class as an attribute name.
+` <h1 class="big"> hello </h1> => html element`
+But in JSX we cant use the word class we have to use **className** instead, as JSX gets translated into java script where class is reserved word
+`<h1 className="big"> hello </h1> => JSX element`
+
+**Self Closing tags**<br/>
+In HTML, self closing tags like `<img> , <br>` is optional. In JSX, you have to include the slash else it will raise an error `<img /> <br />`
+
+**JavaScript inside JSX**<br/>
+If we want to write javascript inside the JSX element, we have to write it in curly braces {}.
+```
+ReactDOM.render(<h1>{2+3}</h1>, document.getElementById('root'));
+``` 
+
+**Variable in JSX**<br/>
+```
+const name = 'React' => normal JS variable
+const name = <p> Hello {name} </p> => JSX variable
+```
 
 
 
