@@ -249,7 +249,8 @@ ReactDOM.render(<ProfilePage/>, document.getElementByID('app'));
 
 ```
 
-**Component Props** Props are short for properties. Information that gets passed from one component to another is called "Props". Every Component has something called props. A component props is an object.It holds information about the component.<br/>
+### **Component Props** 
+Props are short for properties. Information that gets passed from one component to another is called "Props". Every Component has something called props. A component props is an object.It holds information about the component.<br/>
 To print props of any object use `this.props`.
 
 
@@ -348,9 +349,21 @@ export class Button extends React.Component{
 }
 ```
 
+### Constructor in React
+The constructor is a method that’s automatically called during the creation of an object from a class. It can handle your initial setup stuff like defaulting some properties of the object, or sanity checking the arguments that were passed in[1].
+In React, the constructor is no different. It can be used to bind event handlers to the component and/or initializing the local state of the component. The constructor() method is fired before the component is mounted and like most things in React, has a few rules that you should follow when using them.
+
+**Call `super(props)` before using `this.props`**
+
+
+### Component State
+
+A component state is not passed in from the outside. A component decides its own state.
+To make a component have 
 
 
 
+1. https://alligator.io/js/
 
 
 
