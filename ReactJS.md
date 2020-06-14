@@ -217,7 +217,35 @@ class MyClass extends React.Component {
 
 ReactDOM.render(<MyClass/>, document.getElementByID('app'));
 ```
-Component Interaction
+**Component Interaction**
+We can use one component class inside another component. For example lets consider we have two js Files: Profile_page.js and NavBar.js. Profile_page wants to use a navigation bar. NavBar.js is having a class that it must export in order to be used by another component. Profile_page must import NavBar in order to use it.
+Lets see below code
+
+**NavBar.js**
+```
+import React from 'react'
+
+export class NavBar extends React.Component {
+  render() {
+    return <h1> NavBar </h1>;
+  }
+}
+```
+**Profile_Page.js**
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+import {NavBar} from './NavBar.js';
+
+class ProfilePage extends React.Component {
+  return (
+    <div> <NavBar /> 
+    <h1> NavBar </h1>
+    </div>
+  );
+}
+
+```
 
 
 
