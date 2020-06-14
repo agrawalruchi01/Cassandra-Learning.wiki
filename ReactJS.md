@@ -245,6 +245,8 @@ class ProfilePage extends React.Component {
   );
 }
 
+ReactDOM.render(<ProfilePage/>, document.getElementByID('app'));
+
 ```
 
 
