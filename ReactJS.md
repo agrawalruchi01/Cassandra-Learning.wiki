@@ -249,6 +249,42 @@ ReactDOM.render(<ProfilePage/>, document.getElementByID('app'));
 
 ```
 
+**Component Props** Props are short for properties. Information that gets passed from one component to another is called "Props". Every Component has something called props. A component props is an object.It holds information about the component.<br/>
+To print props of any object use `this.props`.
+
+
+**Pass Props from Component to Component**<br/>
+Consider two classes: App.js, Greetings.js. App.js will call Greetings class along with a prop attribute name. Let's see example <br/>
+**App.js**
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+import {Greetings} from './Greetings.js';
+
+class App extends React.Component {
+  return (
+    <div> 
+    <h1> <Greetings name="Learner"/> </h1>
+    </div>
+  );
+}
+```
+
+**Greetings.js**
+```
+import React from 'react'
+
+export class Greetings extends React.Component {
+  return (
+   <h1>
+   Hi, {this.props.name};
+   </h1> 
+  );
+}
+```
+
+
+
 
 
 
