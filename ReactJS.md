@@ -1,3 +1,9 @@
+### Prerequisite
+
+What is DOM? DOM stands for Document Object Model. In the world of web, all HTML webpages are referred to as documents. The Document Object Model represents each of these web pages in a tree-like structure to make it easier to access and manage the elements[1].
+
+
+
 ### Introduction
 
 **What is ReactJS?** It's a javascript library written by engineers at Facebook
@@ -435,13 +441,26 @@ The constructor is the only place that you should assign the local state directl
 **Stateful** describes any component that has a state property.<br/>
 **Stateless** describes any component that doesn't have any state property.
 
+### Life cycle of react component
+
+Life cycle of React component is divided in three phases. We will discuss what are different functions which gets called during different phases.
+1. Mounting<br />
+2. Updating<br />
+3. UnMounting<br />
+
+**Mounting**<br/>
+These methods are called in the following order when an instance of a component is being created and inserted into the DOM.
 
 
 
 
 
 
-1. https://alligator.io/js/
+
+
+
+1. https://www.educative.io/edpresso/what-is-dom
+2. https://alligator.io/js/
 
 
 
