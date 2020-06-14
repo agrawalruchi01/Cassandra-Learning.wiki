@@ -324,6 +324,31 @@ export class Button extends React.Component{
 }
 ```
 
+**Default Props**<br/>
+
+We can set defaultProps for a component, used in case the caller componennt is not setting any props, this default props can be used.For example, Button needs a text , if nobody passess any text to buttong then button display will be blank. It would be better if Button could display a default message text. Lets see how to do that below
+
+**Button.js**
+
+```
+import React from 'react'
+
+export class Button extends React.Component{
+ render() {
+    return (
+     <button >
+       {this.props.text}
+    </button>
+    );
+ }
+
+  Button.defaultProps = {
+    text: "I am button";
+  };
+}
+```
+
+
 
 
 
