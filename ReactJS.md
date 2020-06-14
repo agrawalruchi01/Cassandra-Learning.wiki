@@ -354,14 +354,64 @@ The constructor is a method that’s automatically called during the creation of
 In React, the constructor is no different. It can be used to bind event handlers to the component and/or initializing the local state of the component. The constructor() method is fired before the component is mounted and like most things in React, has a few rules that you should follow when using them.
 
 **Call `super(props)` before using `this.props`**
+```
+constructor() {
+  console.log(this.props);
+}
+```
+Instead, we take a props value from the constructor() and pass it to the super() method:
+```
+constructor(props) {
+  super(props);
+  console.log(this.props);
+}
+```
 
+When you call the super() method, it calls the constructor of the parent class which in the case of a React component is React.Component.
 
 ### Component State
 
 A component state is not passed in from the outside. A component decides its own state.
-To make a component have 
+To make a component a state property. This property should be declared inside of a constructor method.
+```
+class App extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {mood: 'decent'}'
+  }
 
+  return (<div></div>);
+}
 
+<App\>
+```
+
+**Accessing component state ** Use `this.state.name-of-property`.
+
+**Update State from another function**><br/>
+Use this.setState({mood : 'light'});
+we have to do binding with this for changing state in another function. See example below
+```
+class App extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {mood: 'decent'};
+    this.changeMood = this.changeMood.bind(this);
+  }
+  changeMood() {
+   this.setState({mood: 'light'});
+  }
+  return (<div></div>);
+}
+
+<App\>
+
+```
+Any time we call this.setState, it automatically calls render.
+
+**Never call `setState()` inside `constructor()`**<br/>
+The constructor of your component is the perfect place to set the initial state of your component. Instead of using setState() like you would do in other methods in your class, you will need to set the initial state directly.<br/>
+The constructor is the only place that you should assign the local state directly like above. Any place else in our component, you should rely on setState() instead.
 
 1. https://alligator.io/js/
 
