@@ -249,6 +249,24 @@ ReactDOM.render(<ProfilePage/>, document.getElementByID('app'));
 
 ```
 
+**Functional Component**<br />
+
+A functional component is simple to define; it’s just a function that returns a valid React element.
+```
+const MyComponent = () => (
+  <div>This is my component.</div>
+);
+```
+
+Like class components, functional components can take props. Passing them in is identical.
+`<Nametag name="Noman" />`
+And they can be accessed as the first parameter.
+```
+const Nametag = ({name}) => (
+  <div>{`Hi, my name is ${name}!`}</div>
+);
+```
+
 ### **Component Props** 
 Props are short for properties. Information that gets passed from one component to another is called "Props". Every Component has something called props. A component props is an object.It holds information about the component.<br/>
 To print props of any object use `this.props`.
@@ -412,6 +430,16 @@ Any time we call this.setState, it automatically calls render.
 **Never call `setState()` inside `constructor()`**<br/>
 The constructor of your component is the perfect place to set the initial state of your component. Instead of using setState() like you would do in other methods in your class, you will need to set the initial state directly.<br/>
 The constructor is the only place that you should assign the local state directly like above. Any place else in our component, you should rely on setState() instead.
+
+**Stateless vs Stateful component**<br />
+**Stateful** describes any component that has a state property.<br/>
+**Stateless** describes any component that doesn't have any state property.
+
+
+
+
+
+
 
 1. https://alligator.io/js/
 
