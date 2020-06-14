@@ -3,7 +3,7 @@
 **What is ReactJS?** It's a javascript library written by engineers at Facebook
 
 **First Line of code**
-`const x = <h1> ReactJS <h1>`.<br /> Statement is neither html nor javascript, it combination of both.
+`const x = <h1> ReactJS </h1>`.<br /> Statement is neither html nor javascript, it combination of both.
 Its called JSX (javascript extension). It's written inside .js file.
 
 **What is JSX?** JSX is syntax extension for javascript.It was written to be used with react. JSX looks a lot like HTML.
@@ -150,6 +150,78 @@ ReactDOM.render(<h1>{2+3}</h1>, document.getElementById('root'));
 const name = 'React' => normal JS variable
 const name = <p> Hello {name} </p> => JSX variable
 ```
+
+### **Event Listeners in JSX**
+JSX Elements can have event listeners just like html element. Programming in react means constantly working with event listeners.
+We can create an event by giving a JSX element a special attribute. 
+```
+<img onClick = {myFunc} />
+function myFunc() {
+ alert ("We are learning React");
+}
+```
+In React, event listeners names are camelCase.
+
+### React Component
+
+A component is a small, reusable chunk of code that is responsible for one job
+**React.Component** is a javascript class to create our own component we must subclass React.Component.
+
+```
+import React from 'react'
+import ReactDOM from 'react-dom'
+
+class MyComponentClass extends React.Component {
+  render() {
+    return <h1>Helloworld </h1>;
+  }
+}
+
+ReactDOM.render(<MyComponentClass/>, document.getElementByID('app'));
+```
+
+**this Usage**<br/>
+
+```
+import React from 'react'
+import ReactDOM from 'react-dom'
+
+class PizzaShopClass extends React.Component {
+  getPizza() {
+    return 'vegiedelight';
+  }
+
+  render() {
+    return <h1>I like {this.getPizza} </h1>;
+  }
+}
+
+ReactDOM.render(<PizzaShopClass/>, document.getElementByID('app'));
+```
+
+**Use Event Listeners inside a Component**
+
+```
+import React from 'react'
+import ReactDOM from 'react-dom'
+
+class MyClass extends React.Component {
+  getFunc() {
+    alert('Stop iit');
+  }
+
+  render() {
+    return (<div onHover={this.getFunc}> Hover Here </div>);
+  }
+}
+
+ReactDOM.render(<MyClass/>, document.getElementByID('app'));
+```
+Component Interaction
+
+
+
+
 
 
 
