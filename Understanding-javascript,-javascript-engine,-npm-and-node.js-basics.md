@@ -6,3 +6,12 @@ Javascript is basically a **scripting language**, scripting language are the pro
 
 **Javascript compilers?**
 Javascript compilers are commonly referred to as **Javascript Engine**.
+Javascript engine is a program that executes javascript code.
+
+**Popular Javascript engines**
+* V8 — open source, developed by Google, written in C++
+* Chakra (JScript9) — Internet Explorer
+* Chakra (JavaScript) — Microsoft Edge
+* Rhino — managed by the Mozilla Foundation, open source, developed entirely in Java
+* SpiderMonkey — the first JavaScript engine, which back in the days powered Netscape Navigator, and today powers Firefox
+* JavaScriptCore — open source, marketed as Nitro and developed by Apple for Safari etc
