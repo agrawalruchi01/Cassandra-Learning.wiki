@@ -12,7 +12,7 @@ Javascript engine is a program that executes javascript code.
 * V8 — open source, developed by Google, written in C++
 * Chakra (JScript9) — Internet Explorer
 * Chakra (JavaScript) — Microsoft Edge
-* Rhino — managed by the Mozilla Foundation, open source, developed entirely in Java
+* Rhino — managed by the Mozilla Foundation, open-source, developed entirely in Java
 * SpiderMonkey — the first JavaScript engine, which back in the days powered Netscape Navigator, and today powers Firefox
 * JavaScriptCore — open source, marketed as Nitro and developed by Apple for Safari etc
 
@@ -33,10 +33,43 @@ Server-side javascript is the javascript that runs on the server, it has all the
 ## What is Node.js?
 Node.js is a server-side platform built on Google Chrome's JavaScript Engine (V8 Engine). Node.js is an open source, cross-platform runtime environment for developing server-side. Node.js also provides a rich library of various JavaScript modules which simplifies the development of web applications using Node.js to a great extent.
 
-**Terminology**
-
-**Module**- Modules are JavaScript libraries you can include in your project.
+**Terminology**<br/>
+**Module**- Modules are JavaScript libraries you can include in your project.<br/>
 **Package**- A package in Node.js contains all the files you need for a module.
 
+**Node JS can be downloaded from URL**
+https://nodejs.org/en/download/current/ <br/>
 
+**To check whether node is installed:** node -v
 
+# What is npm?
+npm **Node Package Manager** is the package manager for the JavaScript programming language. It is the default package manager for the JavaScript runtime environment Node.js[1].
+
+**Package Manager** - a collection of software tools that automates the process of installing, upgrading, configuring, and removing computer programs
+
+**Node Package Manager consist of two components**
+1. Command Line Tool - Commandline tool also called as npm
+2. Online Repository - an online repository of public and paid-for private packages, called the npm registry.
+
+**Install npm**: When we install node js, npm gets installed with it<br/>
+**Check if npm is installed or not**: `npm -v`
+
+A lot of node js libraries are published on npm. These libaries can be searched for on http://npmjs.org/. Once you have a package you want to install, it can be installed with a single command-line command.
+`npm install <package-name>` and the specified module will be installed in the current directory under **./node_modules/**. 
+
+Install package globally Use: `npm install <package-name> -g`. This will typically install the program and put a symlink to it in /usr/local/bin/ (on mac). This will then allow you to run the program from the console just like any other CLI tool. 
+
+## Dependency Management with npm
+All the dependencies are specified in package.json file.<br/>
+When you have a node project with a package.json file, you can run npm install from the project root and npm will install all the dependencies listed in the package.json. This makes installing a Node.js project from a git repo much easier
+```
+git clone <project-url>
+cd <project>
+npm install
+```
+After running those commands, you will see a node_modules folder containing all of the project dependencies specified in the package.json.
+
+**Alternative to npm**
+There are a number of open-source alternatives to npm for installing modular JavaScript, including ied, pnpm, npmd, and yarn, the last of which was released by Facebook in October 2016.
+
+1. https://en.wikipedia.org/wiki/Npm_(software)
