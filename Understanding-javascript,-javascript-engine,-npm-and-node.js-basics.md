@@ -30,5 +30,13 @@ Client-side javascript runs on the browser, it only has access to the resources 
 **Server Side Javascript**
 Server-side javascript is the javascript that runs on the server, it has all the access to the server resources like database, file systems and server. Server-side code can send javascript to the client-side, but there is a great difference between both because the client-side code is restricted to the clients machine resources, in terms of computing power and permissions. 
 
+## What is Node.js?
+Node.js is a server-side platform built on Google Chrome's JavaScript Engine (V8 Engine). Node.js is an open source, cross-platform runtime environment for developing server-side. Node.js also provides a rich library of various JavaScript modules which simplifies the development of web applications using Node.js to a great extent.
+
+**Terminology**
+
+**Module**- Modules are JavaScript libraries you can include in your project.
+**Package**- A package in Node.js contains all the files you need for a module.
+
 
 
